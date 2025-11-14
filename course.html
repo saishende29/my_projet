@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Courses | University Website</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+
+  <style>
+    *{
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    html, body{
+      height: 100%;
+      overflow-y: auto; 
+    }
+
+    .sub-header{
+      min-height: 100vh;
+      width: 100%;
+      background-image: linear-gradient(rgba(4,9,30,0.7),rgba(4,9,30,0.7)),url(img/banner2.jpg);
+      background-position: center;
+      background-size: cover;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    nav{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 6%;
+      background: rgba(4,9,30,0.8);
+    }
+
+    nav img{
+        width: 150px;
+    }
+    .nav-links{
+        text-align: right;
+        transition: 0.5s;
+    }
+    .nav-links ul{
+    list-style: none;
+    }
+    .nav-links ul li{
+        display:inline-block;
+        padding:8px 12px;
+    }
+    .nav-links ul li a{
+    color:white; 
+    text-decoration:none; 
+    font-size:14px;
+    }
+    .nav-links ul li::after{
+    content:''; 
+    width:0%; 
+    height:2px; 
+    background:#f44336; 
+    display:block; 
+    margin:auto; 
+    transition:0.5s;
+    }
+    .nav-links ul li:hover::after{
+    width:100%;
+    }
+    nav .fa{
+    display:none; 
+    color:white; 
+    font-size:22px; 
+    cursor:pointer;
+    }
+
+    .course-content{
+      width:80%;
+      margin:auto;
+      text-align:center;
+      color:#fff;
+      padding-top:100px;
+    }
+
+    .course-content h1{
+        font-size:50px; 
+        margin-bottom:20px;
+    }
+    .course-content p{
+        font-size:16px; 
+        color:#ddd; 
+        margin-bottom:40px;
+    }
+
+    .course-box{
+      display:flex;
+      justify-content:space-around;
+      flex-wrap:wrap;
+      margin-bottom:50px;
+    }
+
+    .course{
+      width:30%;
+      background:rgba(255,255,255,0.1);
+      padding:20px;
+      border-radius:10px;
+      margin-bottom:20px;
+    }
+
+    .course h3{
+        color:#f44336; margin-bottom:10px;}
+    .course p{
+        color:#ccc; 
+        font-size:14px;
+    }
+
+    .footer{
+        text-align:center; 
+        padding:15px 0; 
+        background:rgba(255,255,255,0.1);
+    }
+    .footer h4{
+        color:#fff; 
+        margin-bottom:5px;
+    }
+    .icons .fa{
+        color:#f44336; margin:0 10px;
+    }
+
+    @media(max-width:700px){
+      .course{
+        width:90%; 
+        margin-bottom:20px;
+      }
+      .nav-links{
+        position:absolute; 
+        background:#f44336; 
+        height:100vh; 
+        width:200px; 
+        top:0; 
+        right:-200px; 
+        text-align:left; 
+        padding-top:60px; 
+        z-index:2;
+      }
+      .nav-links ul li{
+        display:block;
+      }
+      nav .fa{
+        display:block;
+      }
+      .course-content h1{
+        font-size:30px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="home.html"><img src="img/logo.png"></a>
+    <div class="nav-links" id="navLinks">
+      <i class="fa fa-times" onclick="hideMenu()"></i>
+      <ul>
+        <li><a href="home.html">HOME</a></li>
+        <li><a href="about.html">ABOUT</a></li>
+        <li><a href="course.html">COURSE</a></li>
+        <li><a href="blog.html">BLOG</a></li>
+        <li><a href="contact.html">CONTACT</a></li>
+      </ul>
+    </div>
+    <i class="fa fa-bars" onclick="showMenu()"></i>
+  </nav>
+
+  <section class="sub-header">
+    <div class="course-content">
+      <h1>Courses We Offer</h1>
+      <p>Explore a wide range of programs for every interest and career goal.</p>
+      <div class="course-box">
+        <div class="course"><h3>Undergraduate</h3><p>Bachelor programs in Science, Arts, Commerce, and Technology.</p></div>
+        <div class="course"><h3>Postgraduate</h3><p>Master’s programs with advanced specializations and research options.</p></div>
+        <div class="course"><h3>Doctoral</h3><p>Ph.D. programs fostering innovation and academic excellence.</p></div>
+      </div>
+    </div>
+
+    <section class="footer">
+      <h4>About Us</h4>
+      <div class="icons">
+        <i class="fa-brands fa-facebook"></i>
+        <i class="fa-brands fa-twitter"></i>
+        <i class="fa-brands fa-instagram"></i>
+        <i class="fa-brands fa-linkedin"></i>
+      </div>
+    </section>
+  </section>
+
+  <script>
+    var navLinks = document.getElementById("navLinks");
+    function showMenu(){navLinks.style.right="0";}
+    function hideMenu(){navLinks.style.right="-200px";}
+  </script>
+</body>
+</html>

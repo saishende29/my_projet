@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home | University Website</title>
+
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      overflow-y: scroll; 
+      scroll-behavior: smooth;
+    }
+
+
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #5a4b4a;
+      border-radius: 5px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #846c6c;
+    }
+
+    /* Header Section */
+    .header {
+      min-height: 100vh;
+      width: 100%;
+      background-image: linear-gradient(rgba(4,9,30,0.7), rgba(4,9,30,0.7)), url(img/banner.png);
+      background-position: center;
+      background-size: cover;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Navbar */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 6%;
+      background: rgba(4, 9, 30, 0.8);
+      position: relative;
+    }
+
+    nav img {
+      width: 150px;
+    }
+
+    .nav-links {
+      text-align: right;
+      transition: right 0.5s;
+    }
+
+    .nav-links ul {
+      list-style: none;
+    }
+
+    .nav-links ul li {
+      display: inline-block;
+      padding: 8px 12px;
+      position: relative;
+    }
+
+    .nav-links ul li a {
+      color: white;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .nav-links ul li::after {
+      content: '';
+      width: 0%;
+      height: 2px;
+      background: #726260;
+      display: block;
+      margin: auto;
+      transition: 0.5s;
+    }
+
+    .nav-links ul li:hover::after {
+      width: 100%;
+    }
+
+    /* Menu icons */
+    nav .fa {
+      display: none;
+      color: white;
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    /* Text box */
+    .text-box {
+      text-align: center;
+      color: #fff;
+      padding: 100px 50px;
+    }
+
+    .text-box h1 {
+      font-size: 50px;
+      margin-bottom: 15px;
+    }
+
+    .text-box p {
+      font-size: 15px;
+      margin-bottom: 30px;
+    }
+
+    .hero-btn {
+      display: inline-block;
+      text-decoration: none;
+      border: 1px solid #fff;
+      padding: 12px 34px;
+      font-size: 13px;
+      background: transparent;
+      color: white;
+      cursor: pointer;
+    }
+
+    .hero-btn:hover {
+      border: 1px solid rgb(99, 81, 81);
+      background: #f44336;
+      transition: 1s;
+    }
+
+    /* Footer */
+    .footer {
+      width: 100%;
+      text-align: center;
+      padding: 15px 0;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+    }
+
+    .footer h4 {
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .icons .fa {
+      color: #f44336;
+      margin: 0 10px;
+      cursor: pointer;
+    }
+
+    
+    @media(max-width:700px) {
+      .nav-links ul li {
+        display: block;
+        margin: 20px 0;
+      }
+
+      .nav-links {
+        position: absolute;
+        background: #f44336;
+        height: 100vh;
+        width: 200px;
+        top: 0;
+        right: -200px;
+        text-align: left;
+        padding-top: 60px;
+        z-index: 2;
+      }
+
+      nav .fa {
+        display: block;
+      }
+
+      nav img {
+        width: 130px;
+      }
+
+      .text-box h1 {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav>
+    <a href="index.html"><img src="img/logo.png" alt="logo"></a>
+    <div class="nav-links" id="navLinks">
+      <i class="fa fa-times" onclick="hideMenu()"></i>
+      <ul>
+        <li><a href="home.html">HOME</a></li>
+        <li><a href="about.html">ABOUT</a></li>
+        <li><a href="course.html">COURSE</a></li>
+        <li><a href="blog.html">BLOG</a></li>
+        <li><a href="contact.html">CONTACT</a></li>
+      </ul>
+    </div>
+    <i class="fa fa-bars" onclick="showMenu()"></i>
+  </nav>
+
+  
+  <section class="header">
+    <div class="text-box">
+      <h1>Welcome to Savitribai Phule Pune University</h1>
+      <p>Empowering Education and Innovation for a Better Tomorrow</p>
+      <a href="course.html" class="hero-btn">Explore Courses</a>
+    </div>
+
+    <!-- Footer -->
+    <section class="footer">
+      <h4>About Us</h4>
+      <div class="icons">
+        <i class="fa-brands fa-facebook"></i>
+        <i class="fa-brands fa-twitter"></i>
+        <i class="fa-brands fa-instagram"></i>
+        <i class="fa-brands fa-linkedin"></i>
+      </div>
+    </section>
+  </section>
+
+  <!-- Script for Mobile Menu -->
+  <script>
+    var navLinks = document.getElementById("navLinks");
+
+    function showMenu() {
+      navLinks.style.right = "0";
+    }
+
+    function hideMenu() {
+      navLinks.style.right = "-200px";
+    }
+  </script>
+
+</body>
+</html>

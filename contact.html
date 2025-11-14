@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | University Website</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+    html,body{height:100%;overflow-y:scroll;scroll-behavior:smooth;}
+
+    /* Scrollbar */
+    ::-webkit-scrollbar{
+        width:10px;
+    }
+    ::-webkit-scrollbar-track{
+        background:#f1f1f1;
+    }
+    ::-webkit-scrollbar-thumb{
+        background:#716463;
+        border-radius:5px;
+    }
+    ::-webkit-scrollbar-thumb:hover{
+        background:#958383;
+    }
+
+    /* Navbar */
+    nav{
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        padding:20px 6%;
+        background:#0b163b;
+    }
+    nav img{
+        width:150px;
+    }
+    .nav-links ul{
+        list-style:none;
+    }
+    .nav-links ul li{
+        display:inline-block;
+        padding:8px 12px;
+    }
+    .nav-links ul li a{
+        color:#fff;
+        text-decoration:none;
+        font-size:14px;
+    }
+    .nav-links ul li::after{
+        content:'';
+        width:0;
+        height:2px;
+        background:#f44336;
+        display:block;
+        margin:auto;
+        transition:0.5s;
+    }
+    .nav-links ul li:hover::after{
+        width:100%;
+    }
+    nav .fa{
+        display:none;
+        color:white;
+        font-size:22px;
+        cursor:pointer;
+    }
+
+    /* Header */
+    .sub-header{
+      height:60vh;
+      background-image:linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)),url('img/banner2.jpg');
+      background-size:cover;
+      background-position:center;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      color:white;
+      text-align:center;
+    }
+    .sub-header h1{
+        font-size:50px;
+    }
+
+    /* Contact Section */
+    .contact-section{
+      background:rgba(255,255,255,0.95);
+      margin:60px auto;
+      width:80%;
+      border-radius:10px;
+      box-shadow:0 4px 8px rgba(0,0,0,0.2);
+      padding:40px;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:30px;
+    }
+    .contact-info h3{
+        color:#f44336;
+        margin-bottom:15px;
+    }
+    .contact-info p{
+        color:#555;
+        line-height:1.8;
+    }
+    .contact-info i{
+        color:#f44336;
+        margin-right:10px;
+    }
+
+    .contact-form input,
+    .contact-form textarea{
+      width:100%;
+      padding:12px;
+      margin-bottom:15px;
+      border:1px solid #ccc;
+      border-radius:5px;
+      outline:none;
+    }
+    .contact-form button{
+      background:#f44336;
+      color:#fff;
+      border:none;
+      padding:12px 20px;
+      border-radius:5px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+    .contact-form button:hover{
+        background:#d32f2f;
+    }
+
+    iframe{
+      width:80%;
+      height:300px;
+      border:0;
+      border-radius:10px;
+      display:block;
+      margin:30px auto;
+    }
+
+    /* Footer */
+    .footer{
+        text-align:center;
+        padding:30px 0;
+        background:#0b163b;
+        color:#fff;
+    }
+    .icons .fa{
+        color:#f44336;
+        margin:0 10px;
+        cursor:pointer;
+    }
+
+    @media(max-width:700px){
+      .nav-links{
+        position:absolute;
+        background:#f44336;
+        height:100vh;
+        width:200px;
+        top:0;
+        right:-200px;
+        text-align:left;
+        padding-top:60px;
+        z-index:2;
+        transition:0.5s;
+    }
+      .nav-links ul li{
+        display:block;
+    }
+      nav .fa{
+        display:block;
+    }
+      .sub-header h1{
+        font-size:30px;
+    }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <a href="home.html"><img src="img/logo.png" alt="Logo"></a>
+    <div class="nav-links" id="navLinks">
+      <i class="fa fa-times" onclick="hideMenu()"></i>
+      <ul>
+        <li><a href="home.html">HOME</a></li>
+        <li><a href="about.html">ABOUT</a></li>
+        <li><a href="course.html">COURSE</a></li>
+        <li><a href="blog.html">BLOG</a></li>
+        <li><a href="contact.html">CONTACT</a></li>
+      </ul>
+    </div>
+    <i class="fa fa-bars" onclick="showMenu()"></i>
+  </nav>
+
+  <!-- Header -->
+  <section class="sub-header">
+    <h1>Contact Us</h1>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact-section">
+    <div class="contact-info">
+      <h3>Get in Touch</h3>
+      <p><i class="fa fa-map-marker-alt"></i> Ganeshkhind, Pune, Maharashtra, India</p>
+      <p><i class="fa fa-envelope"></i> info@sppu.edu.in</p>
+      <p><i class="fa fa-phone"></i> +91 20 2560 1234</p>
+    </div>
+
+    <div class="contact-form">
+      <h3>Send Us a Message</h3>
+      <form>
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <textarea rows="5" placeholder="Your Message"></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Map -->
+  <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3783.069247161713!2d73.82999517516826!3d18.552375882555186!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2bf035b49bdb9%3A0x7dd88f67b1b258cb!2sSavitribai%20Phule%20Pune%20University!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" allowfullscreen="" loading="lazy"></iframe>
+
+  <!-- Footer -->
+  <section class="footer">
+    <h4>Follow Us</h4>
+    <div class="icons">
+      <i class="fa-brands fa-facebook"></i>
+      <i class="fa-brands fa-twitter"></i>
+      <i class="fa-brands fa-instagram"></i>
+      <i class="fa-brands fa-linkedin"></i>
+    </div>
+  </section>
+
+  <script>
+    var navLinks=document.getElementById("navLinks");
+    function showMenu(){navLinks.style.right="0";}
+    function hideMenu(){navLinks.style.right="-200px";}
+  </script>
+</body>
+</html>
